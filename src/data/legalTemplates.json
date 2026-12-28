@@ -1,0 +1,250 @@
+{
+  "appealTypes": [
+    {
+      "id": "defesa_previa",
+      "label": "Defesa Prévia",
+      "shortLabel": "Defesa Prévia",
+      "recipientPrefix": "À AUTORIDADE DE TRÂNSITO DO",
+      "stage": "Notificação de Autuação (antes da penalidade)",
+      "description": "Indicada para contestar erros formais do auto de infração, atraso na expedição (> 30 dias) ou inconsistências antes da multa virar penalidade."
+    },
+    {
+      "id": "jari",
+      "label": "Recurso à JARI (1ª Instância)",
+      "shortLabel": "Recurso JARI",
+      "recipientPrefix": "AO ILUSTRÍSSIMO SENHOR PRESIDENTE DA JUNTA ADMINISTRATIVA DE RECURSOS DE INFRAÇÕES (JARI) DO",
+      "stage": "Notificação de Penalidade (boleto/pontos emitidos)",
+      "description": "Indicada após receber a Notificação de Penalidade, discutindo tanto nulidades formais quanto mérito (sinalização, radar, fatos e provas)."
+    },
+    {
+      "id": "indicacao_condutor",
+      "label": "Indicação de Condutor Infrator",
+      "shortLabel": "Indicar Condutor",
+      "recipientPrefix": "À AUTORIDADE DE TRÂNSITO DO",
+      "stage": "Dentro do prazo da Notificação de Autuação",
+      "description": "Transfere a pontuação da infração ao real condutor do veículo nos termos do art. 257, § 7º do Código de Trânsito Brasileiro."
+    }
+  ],
+  "categories": [
+    {
+      "id": "erro_dados",
+      "title": "Erro de Placa, Local ou Dados do AIT",
+      "subtitle": "Divergência no veículo, cor, modelo, local inexistente ou incompleto",
+      "badge": "Alta taxa de nulidade",
+      "icon": "AlertTriangle",
+      "legalBasis": [
+        "Art. 280, incisos I a VI do CTB",
+        "Art. 281, parágrafo único, inciso I do CTB",
+        "Resolução CONTRAN nº 918/2022"
+      ],
+      "questions": [
+        {
+          "id": "error_type",
+          "label": "Qual dado apresenta erro ou inconsistência?",
+          "type": "select",
+          "options": [
+            "Placa incorreta ou divergente",
+            "Marca/Modelo/Cor diferente do veículo real",
+            "Local da infração inexistente, incompleto ou impreciso",
+            "Data ou horário incompatível com o deslocamento do veículo",
+            "Ausência de enquadramento ou identificação do agente"
+          ]
+        },
+        {
+          "id": "error_detail",
+          "label": "Descreva exatamente o erro encontrado e o dado correto",
+          "type": "textarea",
+          "placeholder": "Ex.: O auto informa veículo cor prata na Av. X nº 100, porém meu veículo é cor preta e estava estacionado em local diverso conforme comprovante anexo."
+        }
+      ],
+      "factsTemplate": "Ocorre que, ao analisar cuidadosamente o Auto de Infração de Trânsito (AIT) nº {{ait_number}}, verifica-se vício formal insanável relativo a {{error_type}}. Conforme se demonstra: {{error_detail}}",
+      "lawTemplate": "O artigo 280 do Código de Trânsito Brasileiro (CTB) estabelece de forma obrigatória que o auto de infração deve conter, entre outros elementos essenciais, a tipificação da infração, o local, a data e a hora do cometimento, bem como os caracteres da placa de identificação do veículo, sua marca e espécie, e o prontuário do agente autuador.\n\nPor sua vez, o artigo 281, parágrafo único, inciso I, do CTB é taxativo ao determinar que o auto de infração será arquivado e seu registro julgado insubsistente se considerado inconsistente ou irregular. Tratando-se de requisito de validade do ato administrativo, a divergência material impede o exercício pleno da ampla defesa e do contraditório (art. 5º, LV, da Constituição Federal), impondo-se o imediato cancelamento da autuação.",
+      "requests": [
+        "O recebimento e conhecimento da presente peça, por ser tempestiva e preencher todos os requisitos legais;",
+        "O reconhecimento da inconsistência e irregularidade formal do Auto de Infração nº {{ait_number}}, nos termos do art. 280 e art. 281, parágrafo único, I, do CTB;",
+        "O consequente arquivamento do auto, cancelamento da penalidade pecuniária e extinção de qualquer pontuação eventualmente lançada no prontuário."
+      ]
+    },
+    {
+      "id": "sinalizacao_ruim",
+      "title": "Sinalização Ruim, Ausente ou Encoberta",
+      "subtitle": "Placa apagada, escondida por vegetação ou inexistente no local",
+      "badge": "Art. 90 CTB",
+      "icon": "Signpost",
+      "legalBasis": [
+        "Art. 90, caput e § 1º do CTB",
+        "Art. 80 do CTB",
+        "Manual Brasileiro de Sinalização de Trânsito (CONTRAN)"
+      ],
+      "questions": [
+        {
+          "id": "sign_issue",
+          "label": "Qual era o problema na sinalização do local?",
+          "type": "select",
+          "options": [
+            "Ausência total de placa de regulamentação no trecho",
+            "Placa encoberta por árvore, poste ou obstáculo",
+            "Placa danificada, apagada ou ilegível",
+            "Sinalização horizontal (pintura no asfalto) inexistente ou desgastada",
+            "Sinalização contraditória ou fora da distância regulamentar"
+          ]
+        },
+        {
+          "id": "sign_detail",
+          "label": "Descreva as condições de visibilidade e o que mostram suas fotos",
+          "type": "textarea",
+          "placeholder": "Ex.: No trecho indicado não havia placa visível de limite de velocidade / proibição de estacionamento, estando a única placa encoberta por galhos de árvore, conforme fotos anexas."
+        }
+      ],
+      "factsTemplate": "Na data de {{infraction_date}}, ao trafegar pelo local indicado ({{infraction_location}}), o condutor foi surpreendido por autuação fundamentada em suposta desobediência às normas de circulação. Contudo, a sinalização viária apresentava grave deficiência: {{sign_issue}}. {{sign_detail}}",
+      "lawTemplate": "Dispõe expressamente o artigo 90 do Código de Trânsito Brasileiro que 'não serão aplicadas as sanções previstas neste Código por inobservância à sinalização quando esta for insuficiente ou incorreta'. O parágrafo primeiro complementa que o órgão ou entidade de trânsito com circunscrição sobre a via é responsável pela implantação da sinalização, respondendo pela sua falta, insuficiência ou incorreta colocação.\n\nAlém disso, o artigo 80 do CTB determina que a sinalização deve ser colocada em posição e condições que a tornem perfeitamente visível e legível durante o dia e a noite. Sem sinalização adequada, não se pode exigir conduta diversa do motorista nem impor sanção administrativa válida, sob pena de violação aos princípios da legalidade, razoabilidade e segurança jurídica.",
+      "requests": [
+        "O acolhimento das provas fotográficas e argumentos ora apresentados;",
+        "A aplicação direta do art. 90, caput e § 1º, do CTB, reconhecendo-se a insuficiência/irregularidade da sinalização no local;",
+        "O cancelamento integral do Auto de Infração nº {{ait_number}}, bem como da multa e dos pontos dele decorrentes."
+      ]
+    },
+    {
+      "id": "atraso_notificacao",
+      "title": "Atraso na Expedição da Notificação (> 30 dias)",
+      "subtitle": "Notificação expedida fora do prazo legal do Art. 281 § único II",
+      "badge": "Nulidade objetiva",
+      "icon": "Clock",
+      "legalBasis": [
+        "Art. 281, parágrafo único, inciso II do CTB",
+        "Súmula 312 do STJ",
+        "Art. 282 do CTB"
+      ],
+      "questions": [
+        {
+          "id": "dispatch_date",
+          "label": "Qual a data de expedição/postagem constante na notificação?",
+          "type": "date",
+          "placeholder": ""
+        },
+        {
+          "id": "delay_detail",
+          "label": "Observações sobre o recebimento / comprovante dos Correios ou CDT",
+          "type": "textarea",
+          "placeholder": "Ex.: A infração ocorreu em 01/10/2026, porém a notificação somente foi expedida em 10/11/2026, superando o prazo decadencial de 30 dias corridos."
+        }
+      ],
+      "factsTemplate": "Conforme consta na própria Notificação de Autuação referente ao AIT nº {{ait_number}}, a suposta infração foi registrada em {{infraction_date}}. Todavia, a expedição da notificação ocorreu apenas em {{dispatch_date}}, ultrapassando o limite máximo de 30 (trinta) dias imposto pela legislação de trânsito. {{delay_detail}}",
+      "lawTemplate": "O artigo 281, parágrafo único, inciso II, do Código de Trânsito Brasileiro é categórico ao prever a decadência do direito de autuar quando o órgão de trânsito não expede a notificação da autuação no prazo máximo de 30 (trinta) dias:\n\n'Art. 281. Parágrafo único. O auto de infração será arquivado e seu registro julgado insubsistente: (...) II - se, no prazo máximo de trinta dias, não for expedida a notificação da autuação.'\n\nA jurisprudência pacificada do Superior Tribunal de Justiça (Súmula 312 do STJ) reforça a obrigatoriedade da dupla notificação tempestiva no processo administrativo de trânsito. Estando ultrapassado o prazo legal, opera-se de pleno direito a nulidade absoluta da autuação.",
+      "requests": [
+        "A verificação da data de expedição constante no sistema do órgão autuador e no comprovante anexo;",
+        "O reconhecimento da decadência nos termos do art. 281, parágrafo único, inciso II, do CTB;",
+        "O imediato arquivamento do Auto de Infração nº {{ait_number}}, cancelando-se toda cobrança e pontuação vinculada."
+      ]
+    },
+    {
+      "id": "indicacao_condutor",
+      "title": "Indicação de Condutor (Real Infrator)",
+      "subtitle": "Transfere os pontos da CNH para quem realmente dirigia o veículo",
+      "badge": "Protege PPD / CNH",
+      "icon": "UserCheck",
+      "legalBasis": [
+        "Art. 257, § 7º do CTB",
+        "Resolução CONTRAN nº 918/2022"
+      ],
+      "questions": [
+        {
+          "id": "indication_reason",
+          "label": "Relação / contexto da condução do veículo",
+          "type": "textarea",
+          "placeholder": "Ex.: Na data e horário da autuação, o veículo estava sob condução do(a) condutor(a) devidamente identificado(a) neste formulário, que assume integralmente a responsabilidade pela pontuação."
+        }
+      ],
+      "factsTemplate": "O(a) proprietário(a) do veículo de placa {{plate}}, notificado(a) acerca do Auto de Infração nº {{ait_number}}, vem tempestivamente apresentar a INDICAÇÃO DO REAL CONDUTOR INFRATOR, informando que na data de {{infraction_date}} o veículo era conduzido por {{driver_name}}, portador(a) do CPF {{driver_cpf}} e CNH nº {{driver_cnh}}. {{indication_reason}}",
+      "lawTemplate": "Nos termos do artigo 257, § 7º, do Código de Trânsito Brasileiro, não sendo imediata a identificação do infrator, o principal condutor ou o proprietário do veículo terá o prazo estabelecido na notificação para apresentá-lo, mediante formulário devidamente preenchido e assinado por ambos, acompanhado dos documentos exigidos pela Resolução CONTRAN nº 918/2022.\n\nCumpridos todos os requisitos formais e a tempestividade da presente indicação, impõe-se a transferência exclusiva da pontuação para o prontuário do condutor indicado, resguardando-se a lisura do registro e prevenindo penalidade indevida ao proprietário.",
+      "requests": [
+        "O recebimento tempestivo da presente Indicação de Condutor Infrator;",
+        "A averbação e transferência integral da pontuação relativa ao AIT nº {{ait_number}} para a CNH do(a) condutor(a) indicado(a) {{driver_name}};",
+        "A não atribuição de pontos ao prontuário do(a) proprietário(a) do veículo."
+      ]
+    },
+    {
+      "id": "radar_afericao",
+      "title": "Radar / Equipamento sem Aferição Válida",
+      "subtitle": "Ausência de data de verificação do INMETRO ou placa de fiscalização",
+      "badge": "Art. 280 § 2º CTB",
+      "icon": "Gauge",
+      "legalBasis": [
+        "Art. 280, § 2º do CTB",
+        "Resolução CONTRAN nº 798/2020",
+        "Portaria INMETRO aplicável"
+      ],
+      "questions": [
+        {
+          "id": "radar_issue",
+          "label": "Qual irregularidade foi identificada no equipamento?",
+          "type": "select",
+          "options": [
+            "Ausência de data da última aferição do INMETRO na notificação",
+            "Aferição do INMETRO vencida (mais de 12 meses)",
+            "Ausência de número de série/identificação do medidor",
+            "Ausência de placa indicativa de limite de velocidade regulamentar",
+            "Discrepância entre velocidade medida e velocidade considerada"
+          ]
+        },
+        {
+          "id": "radar_detail",
+          "label": "Detalhes adicionais sobre o auto / equipamento",
+          "type": "textarea",
+          "placeholder": "Ex.: A notificação não apresenta o número do laudo nem a data de verificação metrológica periódica obrigatória nos últimos 12 meses."
+        }
+      ],
+      "factsTemplate": "O Auto de Infração nº {{ait_number}} baseia-se em medição realizada por equipamento eletrônico/radar. No entanto, ao examinar a documentação recebida, constata-se falha grave: {{radar_issue}}. {{radar_detail}}",
+      "lawTemplate": "Conforme determina o artigo 280, § 2º, do CTB, a infração comprovada por aparelho eletrônico ou equipamento audiovisual deve ser previamente regulamentada pelo CONTRAN e aferida periodicamente pelo INMETRO. A Resolução CONTRAN nº 798/2020 exige a disponibilização do número do equipamento, data da última verificação metrológica e correta sinalização vertical de velocidade.\n\nA ausência ou vencimento da aferição oficial retira a presunção de confiabilidade técnica da medição, tornando nula a autuação por afronta ao princípio da legalidade estrita.",
+      "requests": [
+        "A juntada pelo órgão autuador do certificado de verificação metrológica do INMETRO válido na data da infração;",
+        "Não sendo comprovada a regularidade e aferição periódica, o reconhecimento da nulidade da medição;",
+        "O arquivamento do Auto de Infração nº {{ait_number}} e cancelamento da penalidade e pontuação."
+      ]
+    },
+    {
+      "id": "outra_nulidade",
+      "title": "Outra Inconsistência ou Defesa de Mérito",
+      "subtitle": "Caso específico, força maior, emergência médica ou vício diverso",
+      "badge": "Personalizável",
+      "icon": "FileText",
+      "legalBasis": [
+        "Art. 5º, LV da Constituição Federal",
+        "Art. 280 e 281 do CTB",
+        "Art. 267 do CTB (Conversão em Advertência por Escrito)"
+      ],
+      "questions": [
+        {
+          "id": "custom_summary",
+          "label": "Explique os fatos e o motivo pelo qual a multa deve ser cancelada",
+          "type": "textarea",
+          "placeholder": "Descreva claramente o ocorrido, datas, horários e documentos que comprovam sua alegação."
+        },
+        {
+          "id": "request_warning",
+          "label": "Deseja incluir pedido subsidiário de conversão em Advertência por Escrito (art. 267 CTB)?",
+          "type": "select",
+          "options": [
+            "Sim — infração leve ou média sem reincidência nos últimos 12 meses",
+            "Não — pedir apenas cancelamento/arquivamento"
+          ]
+        }
+      ],
+      "factsTemplate": "O(a) recorrente vem, tempestivamente, apresentar suas razões contra o Auto de Infração nº {{ait_number}}, lavrado em {{infraction_date}}, pelos fatos que passa a expor: {{custom_summary}}",
+      "lawTemplate": "Todo ato administrativo sancionador está estritamente vinculado aos princípios da legalidade, motivação, razoabilidade e proporcionalidade, além das garantias constitucionais da ampla defesa e do contraditório (art. 5º, inciso LV, da Constituição Federal).\n\nAinda que se entenda pela subsistência formal do auto, deve a autoridade analisar com rigor o contexto fático e as provas carreadas aos autos, bem como observar o disposto no art. 267 do CTB (quando aplicável às infrações de natureza leve ou média, sendo o infrator não reincidente nos últimos 12 meses), impondo-se solução justa e proporcional ao caso concreto.",
+      "requests": [
+        "O recebimento e integral provimento da presente defesa;",
+        "O cancelamento e arquivamento do Auto de Infração nº {{ait_number}} em razão dos fatos e fundamentos expostos;",
+        "Subsidiariamente, caso aplicável (infração leve ou média), a conversão da penalidade de multa em Advertência por Escrito nos termos do art. 267 do CTB."
+      ]
+    }
+  ],
+  "checklist": [
+    "Requerimento impresso e assinado (igual ao documento de identificação)",
+    "Cópia da Notificação de Autuação ou Penalidade (ou print da CDT)",
+    "Cópia da CNH ou RG/CPF do proprietário/recorrente",
+    "Cópia do CRLV-e (documento do veículo)",
+    "Fotos, prints e comprovantes anexados ao final deste PDF",
+    "Se for Indicação de Condutor: assinatura e cópia da CNH de ambos"
+  ]
+}
